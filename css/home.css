@@ -1,0 +1,168 @@
+/* ===================================================================
+   HOME: the chip      ABOUT: portrait, bio and small pictures
+   =================================================================== */
+.pin-cyan { --c: var(--neon-cyan); } .pin-purple { --c: var(--neon-purple); } .pin-magenta { --c: var(--neon-magenta); }
+.pin-emerald { --c: #047857; } .pin-gold { --c: #b45309; } .pin-pink { --c: var(--neon-pink); }
+
+/* ---------- Home layout: text on the left, chip on the right ---------- */
+.hero-grid { width: 100%; max-width: 1240px; padding: 10px 24px 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); grid-template-rows: auto auto; column-gap: 44px; align-items: center; text-align: left; }
+.hero-intro { align-self: end; }
+.hero-chip { grid-column: 2; grid-row: 1 / 3; }
+.hero-more { align-self: start; }
+.hero-grid .hero-name { font-size: clamp(2.8rem, 5.4vw, 4.6rem); }
+.hero-grid .hero-subtitle { min-height: 1.6em; letter-spacing: 1px; margin-bottom: 18px; }
+.hero-grid .hero-title-bar { justify-content: flex-start; gap: 8px; margin-bottom: 14px; }
+.hero-grid .hero-tag { font-size: 0.76rem; letter-spacing: 1px; padding: 5px 12px; }
+.hero-exploring { font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.7; color: var(--text-secondary); margin-bottom: 22px; }
+.hero-exploring b { color: var(--neon-purple); }
+.hero-grid .hero-stats { flex-direction: row; justify-content: flex-start; gap: 14px; margin-bottom: 24px; }
+.hero-grid .stat-block { flex: 1 1 0; max-width: 170px; padding: 12px 8px; text-decoration: none; transition: transform 0.3s ease; }
+.hero-grid .stat-block:hover { transform: translateY(-4px); }
+.hero-grid .stat-number { font-size: 1.9rem; line-height: 1.2; }
+.hero-grid .stat-label { font-size: 0.7rem; letter-spacing: 0.5px; }
+.hero-site { font-size: 1rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 20px; }
+.hero-site a { color: var(--neon-purple); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hero-site a:focus-visible { outline: 3px solid var(--neon-cyan); outline-offset: 3px; }
+.hero-grid .hero-cta { justify-content: flex-start; flex-wrap: wrap; gap: 14px; }
+
+/* ---------- The chip ---------- */
+.chip-board { --trace: 34px; display: grid; grid-template-columns: 86px minmax(0, 268px) 86px; column-gap: var(--trace); justify-content: center; align-items: center; perspective: 900px; }
+.chip-side { display: flex; flex-direction: column; justify-content: space-around; height: 78%; }
+.chip-pin { position: relative; min-height: 44px; padding: 0 4px; border-radius: 10px; border: 1.5px solid var(--c); background: rgba(255, 255, 255, 0.92); color: var(--c); font: 700 0.78rem var(--font-mono); cursor: pointer; transition: background 0.25s, color 0.25s, box-shadow 0.25s; }
+.chip-pin:hover, .chip-pin[aria-pressed="true"] { background: var(--c); color: #fff; }
+.chip-pin[aria-pressed="true"] { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25); }
+.chip-pin:focus-visible, .bio-word:focus-visible, .chip-line a:focus-visible, .stat-block:focus-visible { outline: 3px solid var(--neon-cyan); outline-offset: 3px; }
+/* the wire from a pin button to the chip, with a gold pad at the chip */
+.chip-pin::before { content: ''; position: absolute; top: calc(50% - 2px); width: calc(var(--trace) + 6px); height: 4px; background: linear-gradient(90deg, #cbd5e1 55%, #d4a53a 55%); }
+.chip-left .chip-pin::before { left: 100%; }
+.chip-right .chip-pin::before { right: 100%; transform: scaleX(-1); }
+.chip-pin[aria-pressed="true"]::before { background: linear-gradient(90deg, var(--c) 55%, #d4a53a 55%); }
+.chip-pin[aria-pressed="true"]::after { content: ''; position: absolute; top: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--c); box-sizing: border-box; animation: chipSignal 1.1s linear infinite; }
+.chip-left .chip-pin::after { left: 100%; --to: calc(var(--trace) - 4px); }
+.chip-right .chip-pin::after { right: 100%; --to: calc(4px - var(--trace)); }
+@keyframes chipSignal { from { transform: translateX(0); } to { transform: translateX(var(--to)); } }
+
+.chip-body { position: relative; z-index: 2; aspect-ratio: 1; padding: 7%; border-radius: 16px; cursor: pointer; background: radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.16), transparent 45%), linear-gradient(145deg, #57505c, #37323c 55%, #2a262e); box-shadow: 0 24px 45px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out; }
+/* small gold pins above and below */
+.chip-body::before { content: ''; position: absolute; z-index: -1; inset: -10px 10%; background: repeating-linear-gradient(90deg, #8a6a1f 0, #f3d98b 3px, #d4a53a 6px, #8a6a1f 8px, transparent 8px 22px); clip-path: polygon(0 0, 100% 0, 100% 10px, 0 10px, 0 calc(100% - 10px), 100% calc(100% - 10px), 100% 100%, 0 100%); }
+.chip-notch { position: absolute; left: 4%; top: 3.5%; width: 9px; height: 9px; border-radius: 50%; background: #0b1120; box-shadow: inset 0 1px 2px #000, 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.chip-die { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: #000; box-shadow: 0 0 0 2px #7a5c18, 0 0 0 6px #d9b45a, 0 0 0 7px #7a5c18, 0 0 24px 6px var(--c); transition: box-shadow 0.4s; }
+.chip-die img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The same photo again, much brighter. Only the part inside the mask shows, so the real wires and circuits light up. */
+@property --r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.chip-die .die-light { position: absolute; inset: 0; opacity: 0; filter: brightness(2.6) saturate(1.7); pointer-events: none; }
+#die-wires { -webkit-mask-image: radial-gradient(circle, transparent calc(var(--r) - 13%), #000 var(--r), transparent calc(var(--r) + 13%)); mask-image: radial-gradient(circle, transparent calc(var(--r) - 13%), #000 var(--r), transparent calc(var(--r) + 13%)); }
+#die-core { -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000, transparent 34%); mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000, transparent 34%); }
+#die-wires.go { animation: dieWires 0.65s ease-in; }
+#die-core.go { animation: dieCore 0.65s ease-out; }
+@keyframes dieWires { from { --r: 88%; opacity: 1; } to { --r: 38%; opacity: 0.5; } }
+@keyframes dieCore { 0% { opacity: 0; } 25% { opacity: 0.9; } 100% { opacity: 0; } }
+
+/* ---------- The running pipeline ---------- */
+.cpu { max-width: 560px; margin: 24px auto 0; padding: 10px 14px 12px; border-radius: 14px 14px 0 0; background: #0f172a; color: #e2e8f0; font-family: var(--font-mono); text-align: left; }
+.cpu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 22px; font-size: 0.74rem; font-weight: 600; }
+.cpu-clock { padding: 1px 8px; border-radius: 5px; background: #38bdf8; color: #0b1220; font-weight: 700; }
+.cpu-clock.two { background: #fbbf24; }
+.cpu-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+.cpu-stage { padding: 4px 2px; border-radius: 7px; border: 1px solid #475569; text-align: center; font-size: 0.72rem; line-height: 1.45; color: #94a3b8; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.cpu-stage b, .cpu-stage span { display: block; white-space: nowrap; }
+.cpu-stage.one { background: #0369a1; border-color: #38bdf8; color: #fff; }
+.cpu-stage.two { background: #92400e; border-color: #fbbf24; color: #fff; }
+.cpu-regs { display: flex; justify-content: space-between; font-size: 0.74rem; color: #cbd5e1; }
+.cpu-reg { padding: 1px 5px; border-radius: 5px; transition: background 0.3s; }
+.cpu-reg b { display: inline-block; min-width: 1.3em; color: #fff; }
+.cpu-reg.new { background: #047857; }
+.cpu-buttons { display: flex; gap: 6px; margin-left: auto; }
+.cpu-buttons button { min-height: 30px; padding: 0 9px; border-radius: 8px; border: 1px solid #64748b; background: transparent; color: #e2e8f0; font: 700 0.7rem var(--font-mono); cursor: pointer; }
+.cpu-buttons button:hover { background: #334155; }
+.cpu-buttons button:focus-visible, .chip-credit a:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.cpu + .chip-screen .chip-screen-top { padding: 5px 16px; }
+.cpu + .chip-screen .chip-lines { padding: 8px 16px; }
+.cpu + .chip-screen { margin-top: 0; border-radius: 0 0 14px 14px; }
+.chip-credit { max-width: 560px; margin: 8px auto 0; font-size: 0.7rem; line-height: 1.5; color: var(--text-secondary); text-align: center; }
+.chip-credit a { color: inherit; }
+.chip-scan { position: absolute; pointer-events: none; left: 0; right: 0; top: 0; height: 26%; opacity: 0; background: linear-gradient(to bottom, transparent, var(--c)); mix-blend-mode: screen; }
+.chip-body.reading .chip-scan { animation: chipScan 0.9s ease-in-out; }
+@keyframes chipScan { from { transform: translateY(-100%); opacity: 0.85; } to { transform: translateY(400%); opacity: 0.85; } }
+
+/* ---------- The screen under the chip ---------- */
+.chip-screen { max-width: 560px; margin: 28px auto 0; border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-purple); box-shadow: var(--glow-purple); text-align: left; }
+.chip-screen-top { display: flex; align-items: center; gap: 8px; padding: 8px 16px; font: 700 0.72rem var(--font-mono); letter-spacing: 1.5px; color: var(--text-secondary); background: rgba(241, 245, 249, 0.95); }
+.chip-hint { margin-left: auto; color: var(--neon-purple); }
+.chip-lines { display: grid; padding: 12px 16px; }
+.chip-line { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.chip-line.on { visibility: visible; }
+.chip-line p { font-size: 0.95rem; line-height: 1.55; color: var(--text-primary); }
+.chip-line .untyped { color: transparent; }
+.chip-line a { display: inline-block; padding: 8px 0 4px; font: 700 0.78rem var(--font-mono); color: var(--c); text-decoration: none; }
+.chip-line a:hover { text-decoration: underline; }
+
+/* ---------- About: portrait and bio ---------- */
+.bio { width: 100%; display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 36px; align-items: start; text-align: left; margin-bottom: 36px; }
+.bio-photo { position: sticky; top: 95px; margin: 0; border-radius: var(--card-radius); overflow: hidden; border: 1px solid var(--border-purple); box-shadow: var(--glow-purple); background: #0f172a; }
+.bio-photo img { display: block; width: 100%; height: auto; }
+.bio-photo figcaption { padding: 12px 16px 14px; font-size: 0.85rem; line-height: 1.6; color: #e2e8f0; border-top: 3px solid var(--neon-purple); }
+.bio-photo b { display: block; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 1px; color: #fff; }
+.bio-text { padding: 24px 28px; border-radius: var(--card-radius); background: var(--bg-panel-glass); border: 1px solid var(--border-glass); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+.bio-text > p { font-size: 1rem; line-height: 1.8; color: var(--text-primary); margin-bottom: 14px; }
+.bio-text > p:last-child { margin-bottom: 0; }
+.bio-text > .bio-tip { font: 600 0.78rem var(--font-mono); color: var(--neon-purple); }
+.bio-text p a { color: var(--neon-purple); font-weight: 700; }
+.bio-word { padding: 0 2px; border: 0; border-bottom: 2px dashed var(--neon-purple); border-radius: 3px 3px 0 0; background: rgba(124, 58, 237, 0.07); font: inherit; font-weight: 600; line-height: 1.45; color: #6d28d9; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.bio-word:hover, .bio-word[aria-expanded="true"] { background: var(--neon-purple); color: #fff; }
+.bio-show { margin: 0 0 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border-purple); background: linear-gradient(135deg, #f0f9ff, #faf5ff); animation: bioOpen 0.35s ease-out; }
+.bio-show h3 { font: 700 0.85rem var(--font-mono); color: var(--neon-purple); margin-bottom: 10px; }
+.bio-show > p { font-size: 0.9rem; line-height: 1.6; color: var(--text-secondary); text-align: center; margin-top: 10px; }
+.chip-pin.bio-switch { display: block; margin: 12px auto 0; padding: 0 16px; }
+.bio-switch::before, .bio-switch::after { display: none; }
+.bio-show { scroll-margin: 100px 0 90px; }
+.bio-show .hole { fill: #fff; stroke: var(--neon-magenta); stroke-width: 2; }
+.bio-show .box.hot { fill: #fce7f3; stroke: var(--neon-magenta); }
+.bio-show .drift-hole { animation: bioDrift 2s linear infinite; } .bio-show .drift-electron { animation: bioDrift 1s linear infinite reverse; }
+@keyframes bioDrift { to { transform: translateX(48px); } }
+.bio-show .electron { fill: var(--neon-cyan); }
+.bio-show .light { stroke: var(--neon-gold); stroke-width: 2.5; stroke-dasharray: 6 6; animation: bioLight 0.8s linear infinite; }
+.bio-show .resist { fill: #f9a8d4; } .bio-show .wafer { fill: #cbd5e1; } .bio-show .mask { fill: #334155; }
+.bio-show .washed { fill: #f9a8d4; animation: bioWash 4s ease-in infinite; }
+@keyframes bioOpen { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes bioLight { to { stroke-dashoffset: -12; } }
+@keyframes bioWash { 0%, 30% { opacity: 1; } 65%, 100% { opacity: 0; } }
+
+@media (min-width: 901px) {
+  /* terminal and interests side by side, education below them */
+  .about-cards { display: contents; }
+  #about-interests { grid-column: 2; grid-row: 1; }
+  #about-edu { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; }
+  #about-edu .card-icon, #about-edu h3 { grid-column: 1 / 3; }
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; max-width: 1096px; }
+}
+.certs-header { margin-top: 64px; scroll-margin-top: 100px; }
+.contact-open { max-width: 680px; margin: -14px auto 30px; font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); }
+
+@media (max-width: 1000px) {
+  .hero-grid { grid-template-columns: minmax(0, 640px); justify-content: center; row-gap: 26px; text-align: center; }
+  .hero-chip { grid-column: 1; grid-row: auto; }
+  .hero-grid .hero-title-bar, .hero-grid .hero-stats, .hero-grid .hero-cta { justify-content: center; }
+  .bio { grid-template-columns: 1fr; gap: 22px; }
+  .bio-photo { position: static; width: 100%; max-width: 310px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+  .cpu { padding: 10px 8px 12px; }
+  .cpu-buttons { width: 100%; }
+  .cpu-stages { gap: 4px; }
+  .cpu-stage { font-size: 0.66rem; }
+  .cpu-regs { font-size: 0.68rem; }
+  .cpu-reg { padding: 1px 2px; }
+  .cpu-buttons button { min-height: 44px; flex: 1; padding: 0 4px; }
+  .hero-grid { padding: 6px 14px 90px; }
+  .hero-grid .hero-subtitle { font-size: 0.8rem; letter-spacing: 0; margin-bottom: 0; }
+  .chip-board { --trace: 12px; grid-template-columns: 58px minmax(0, 1fr) 58px; }
+  .chip-pin { font-size: 0.7rem; padding: 0; }
+  .hero-grid .hero-stats { gap: 8px; }
+  .bio-text { padding: 18px 16px; }
+  .bio-show { padding: 12px 8px; }
+  .bio-word { padding: 3px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero *, #hero *::before, #hero *::after, #about * { animation: none !important; transition: none !important; }
+}

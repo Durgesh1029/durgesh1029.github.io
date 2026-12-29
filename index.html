@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durgesh Dongre — Electrical Engineering Portfolio & Interactive Logbook</title>
+    <meta name="description" content="Interactive 3D Logbook Portfolio of Durgesh Dongre — M.Tech student in Electrical Engineering at IIT Kanpur.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/interview.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="colorful-theme book-mode">
+    <!-- Ambient Background Glow Mesh -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+    <div class="ambient-glow glow-4"></div>
+
+    <!-- Digital Signals & Circuits Moving Background Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav id="main-nav" class="nav-bar">
+        <div class="nav-logo">
+            <span class="logo-bracket">[</span>
+            <span class="logo-text">DURGESH DONGRE</span>
+            <span class="logo-bracket">]</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">HOME</a>
+            <a href="#about" class="nav-link">ABOUT</a>
+            <a href="#skills" class="nav-link">SKILLS</a>
+            <a href="#projects" class="nav-link">PROJECTS</a>
+            <a href="#experience" class="nav-link">EXPERIENCE</a>
+            <a href="#contact" class="nav-link">CONTACT</a>
+        </div>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#hero" class="mobile-link">HOME</a>
+        <a href="#about" class="mobile-link">ABOUT</a>
+        <a href="#skills" class="mobile-link">SKILLS</a>
+        <a href="#projects" class="mobile-link">PROJECTS</a>
+        <a href="#experience" class="mobile-link">EXPERIENCE</a>
+        <a href="#contact" class="mobile-link">CONTACT</a>
+    </div>
+
+    <!-- ===== 3D BOOK LOGBOOK VIEWPORT ===== -->
+    <main class="book-viewport">
+        <div class="book-container" id="book-container">
+            <!-- To add a page: put its <section class="section book-page" id="..." data-title="..."> in place here,
+                 and its link in the two menus above. The page numbers follow by themselves. -->
+
+            <!-- HERO SECTION -->
+            <section id="hero" class="section book-page active-page" data-title="HOME LOG">
+                <div class="page-corner-fold"></div>
+                <div class="hero-content hero-grid">
+                    <div class="hero-intro">
+                        <div class="hero-badge-pill">
+                            <span class="pulse-dot"></span> ELECTRICAL ENGINEERING • M.TECH @ IIT KANPUR
+                        </div>
+                        <h1 class="hero-name" data-text="DURGESH DONGRE">DURGESH DONGRE</h1>
+                        <p class="hero-subtitle typewriter" id="hero-subtitle">INITIALIZING SYSTEM...</p>
+                    </div>
+
+                    <!-- The chip: a real processor photo. Each pin shows one line of my bio (js/home.js).
+                         The pipeline under it really runs the program from my MIPS testbench (js/home-cpu.js). -->
+                    <div class="hero-chip" id="hero-chip">
+                        <div class="chip-board">
+                            <div class="chip-side chip-left">
+                                <button type="button" class="chip-pin pin-cyan" data-pin="path" aria-pressed="true">PATH</button>
+                                <button type="button" class="chip-pin pin-purple" data-pin="goal" aria-pressed="false">GOAL</button>
+                                <button type="button" class="chip-pin pin-magenta" data-pin="silicon" aria-pressed="false">SILICON</button>
+                            </div>
+                            <div class="chip-body pin-cyan" id="chip-body">
+                                <span class="chip-notch"></span>
+                                <div class="chip-die">
+                                    <img src="assets/images/mips_r3000_die.webp" width="680" height="680" alt="Photo of a real MIPS R3000 processor die with its bond wires">
+                                    <!-- brighter copies of the photo: home.js shows a part of them on every clock -->
+                                    <img src="assets/images/mips_r3000_die.webp" width="680" height="680" alt="" class="die-light" id="die-wires">
+                                    <img src="assets/images/mips_r3000_die.webp" width="680" height="680" alt="" class="die-light" id="die-core">
+                                    <span class="chip-scan"></span>
+                                </div>
+                            </div>
+                            <div class="chip-side chip-right">
+                                <button type="button" class="chip-pin pin-emerald" data-pin="ai" aria-pressed="false">AI</button>
+                                <button type="button" class="chip-pin pin-gold" data-pin="next" aria-pressed="false">NEXT</button>
+                                <button type="button" class="chip-pin pin-pink" data-pin="talk" aria-pressed="false">TALK</button>
+                            </div>
+                        </div>
+                        <div class="cpu" id="cpu">
+                            <div class="cpu-top"><span class="cpu-clock" id="cpu-clock">clk1</span> <span id="cpu-status"></span>
+                            <div class="cpu-buttons">
+                                <button type="button" id="cpu-run">PAUSE</button>
+                                <button type="button" id="cpu-step">STEP</button>
+                                <button type="button" id="cpu-new">NEW NUMBERS</button>
+                            </div>
+                            </div>
+                            <div class="cpu-stages"><div class="cpu-stage" data-stage="IF"><b>IF</b><span>–</span></div><div class="cpu-stage" data-stage="ID"><b>ID</b><span>–</span></div><div class="cpu-stage" data-stage="EX"><b>EX</b><span>–</span></div><div class="cpu-stage" data-stage="MEM"><b>MEM</b><span>–</span></div><div class="cpu-stage" data-stage="WB"><b>WB</b><span>–</span></div></div>
+                            <div class="cpu-regs"><span class="cpu-reg" data-reg="1">R1 <b>0</b></span><span class="cpu-reg" data-reg="2">R2 <b>0</b></span><span class="cpu-reg" data-reg="3">R3 <b>0</b></span><span class="cpu-reg" data-reg="4">R4 <b>0</b></span><span class="cpu-reg" data-reg="5">R5 <b>0</b></span></div>
+                        </div>
+                        <div class="chip-screen">
+                            <div class="chip-screen-top"><span class="pulse-dot"></span> OUTPUT <span class="chip-hint">PRESS A PIN</span></div>
+                            <div class="chip-lines" id="chip-lines">
+                                <div class="chip-line pin-cyan on" data-line="path">
+                                    <p>Every chip comes down to electrons and holes moving through silicon.</p>
+                                    <a href="#about">READ MY BIO ➔</a>
+                                </div>
+                                <div class="chip-line pin-purple" data-line="goal">
+                                    <p>My goal is to bring AI into that path in both directions: AI that helps design chips, and chips built to run AI.</p>
+                                    <a href="#about">READ MY BIO ➔</a>
+                                </div>
+                                <div class="chip-line pin-magenta" data-line="silicon">
+                                    <p>I've implemented a five-stage pipelined 32-bit MIPS processor and a synchronous FIFO in Verilog.</p>
+                                    <a href="#projects">SEE MY PROJECTS ➔</a>
+                                </div>
+                                <div class="chip-line pin-emerald" data-line="ai">
+                                    <p>My M.Tech thesis at IIT Kanpur uses federated learning to train a deep learning model for computer vision across 8 commercial image sources, without pooling their images.</p>
+                                    <a href="#projects">SEE MY PROJECTS ➔</a>
+                                </div>
+                                <div class="chip-line pin-gold" data-line="next">
+                                    <p>I'm also exploring neural networks on FPGAs, brain-inspired (neuromorphic) hardware and embedded systems, and learning quantum computing along the way.</p>
+                                    <a href="#about">READ MY BIO ➔</a>
+                                </div>
+                                <div class="chip-line pin-pink" data-line="talk">
+                                    <p>If you build chips, or the AI that runs on them, let's talk.</p>
+                                    <a href="#contact">GET MY CONTACTS ➔</a>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="chip-credit">Chip photo: <a href="https://commons.wikimedia.org/wiki/File:IDT_R3000AE_die.jpg" target="_blank" rel="noopener">MIPS R3000 die</a> by Pauli Rautakorpi, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, cropped. The glow is an effect.</p>
+                    </div>
+
+                    <div class="hero-more">
+                        <div class="hero-title-bar">
+                            <span class="hero-tag tag-cyan">VLSI DESIGN</span>
+                            <span class="hero-tag tag-purple">ASIC FLOW</span>
+                            <span class="hero-tag tag-magenta">COMPUTER ARCHITECTURE</span>
+                            <span class="hero-tag tag-emerald">AI / ML</span>
+                        </div>
+                        <p class="hero-exploring"><b>EXPLORING:</b> FPGA NEURAL NETWORKS • NEUROMORPHIC • EMBEDDED • QUANTUM</p>
+
+                        <!-- main.js counts the numbers from the page: data-count says what to count -->
+                        <div class="hero-stats">
+                            <a href="#projects" class="stat-block block-cyan">
+                                <span class="stat-number" data-count=".project-card">14</span>
+                                <span class="stat-label">PROJECTS</span>
+                            </a>
+                            <a href="#skills" class="stat-block block-purple">
+                                <span class="stat-number" data-count="#skill-vlsi .tool-chip">16</span>
+                                <span class="stat-label">EDA TOOLS</span>
+                            </a>
+                            <a href="#certifications" class="stat-block block-pink">
+                                <span class="stat-number" data-count=".cert-card">8</span>
+                                <span class="stat-label">CERTIFICATES</span>
+                            </a>
+                        </div>
+
+                        <p class="hero-site">To get VLSI interview questions, visit my site <a href="https://www.thesilicondon.in" target="_blank" rel="noopener">www.thesilicondon.in</a></p>
+
+                        <div class="hero-cta">
+                            <a href="#projects" class="cta-btn primary-btn btn-vibrant">
+                                <span class="btn-text">EXPLORE PROJECTS ➔</span>
+                            </a>
+                            <a href="#contact" class="cta-btn secondary-btn btn-glass">
+                                <span class="btn-text">GET IN TOUCH</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section id="about" class="section book-page" data-title="SYSTEM PROFILE">
+                <div class="page-corner-fold"></div>
+                <div class="page-content-wrapper">
+                    <div class="section-header text-center">
+                        <span class="section-tag">// PAGE</span>
+                        <h2 class="section-title title-gradient-1">SYSTEM PROFILE</h2>
+                        <div class="section-line line-gradient-1"></div>
+                    </div>
+                    <div class="bio">
+                        <figure class="bio-photo">
+                            <img src="assets/images/durgesh_portrait.jpg" width="536" height="670" alt="Durgesh Dongre in a black suit, white shirt and navy tie">
+                            <figcaption><b>DURGESH DONGRE</b>M.Tech, Electrical Engineering<br>IIT Kanpur</figcaption>
+                        </figure>
+                        <!-- Each .bio-word opens a small picture under its paragraph (BIO_PICS in js/home.js) -->
+                        <div class="bio-text" id="bio-text">
+                            <p class="bio-tip">Tap an underlined word to see how it works.</p>
+                            <p>Every chip comes down to <button type="button" class="bio-word" data-show="electrons" aria-expanded="false">electrons and holes</button> moving through silicon. I like to follow the whole path up from there: <button type="button" class="bio-word" data-show="mosfet" aria-expanded="false">MOSFET</button>, <button type="button" class="bio-word" data-show="cmos" aria-expanded="false">CMOS</button>, <button type="button" class="bio-word" data-show="verilog" aria-expanded="false">Verilog</button>, <button type="button" class="bio-word" data-show="litho" aria-expanded="false">photolithography</button>, and finally a <button type="button" class="bio-word" data-show="test" aria-expanded="false">tested chip</button>.</p>
+                            <p>My goal is to bring AI into that path in both directions: AI that helps design chips, and chips built to run AI.</p>
+                            <p>On the silicon side, I've implemented a five-stage <button type="button" class="bio-word" data-show="pipeline" aria-expanded="false">pipelined</button> 32-bit MIPS processor and a synchronous <button type="button" class="bio-word" data-show="fifo" aria-expanded="false">FIFO</button> in Verilog. Next, I'm moving to what surrounds the core: memory IC design and SoC design.</p>
+                            <p>On the AI side, my M.Tech thesis at IIT Kanpur uses <button type="button" class="bio-word" data-show="federated" aria-expanded="false">federated learning</button> to train a deep learning model for computer vision across 8 commercial image sources, without pooling their images. I'm now extending it to learn from new data without forgetting the old.</p>
+                            <p>I'm also exploring <button type="button" class="bio-word" data-show="systolic" aria-expanded="false">neural networks on FPGAs</button>, brain-inspired (neuromorphic) hardware and embedded systems, and learning quantum computing along the way.</p>
+                            <p>I graduate in 2027 and work in digital VLSI, with a focus on RTL Design, Verification and DFT. I'm open to collaborative research on AI for chip design, neural networks on FPGAs, and federated learning for computer vision. If you build chips, or the AI that runs on them, <a href="#contact">let's talk</a>.</p>
+                        </div>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-terminal glowing-border-purple">
+                            <div class="terminal-header">
+                                <span class="terminal-dot red"></span>
+                                <span class="terminal-dot yellow"></span>
+                                <span class="terminal-dot green"></span>
+                                <span class="terminal-title">profile.sys</span>
+                            </div>
+                            <div class="terminal-body">
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">name</span>: Durgesh Dongre</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">degree</span>: M.Tech Student — Electrical Engineering</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">institute</span>: Indian Institute of Technology, Kanpur</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">department</span>: Electrical Engineering</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">thesis</span>: Federated Continual Learning for Salient Object Segmentation across Commercial Image Sources</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">advisor</span>: Prof. Koteswar Rao Jerripothula</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">focus</span>: Digital VLSI, RTL Design, Verification, DFT, Federated Learning, Computer Vision</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">exploring</span>: Neural networks on FPGA, Neuromorphic hardware, Embedded systems, Quantum computing</p>
+                                <p><span class="cmd-prompt">$</span> <span class="cmd-key">hobbies</span>: Singing | Astronomy | Sketching</p>
+                            </div>
+                        </div>
+                        <div class="about-cards">
+                            <div class="info-card colorful-card-1" id="about-edu">
+                                <div class="card-icon">🎓</div>
+                                <h3>Education</h3>
+                                <div class="edu-item">
+                                    <span class="edu-year">2024–Present</span>
+                                    <span class="edu-degree">M.Tech — IIT Kanpur</span>
+                                    <span class="edu-badge">Electrical Engineering</span>
+                                </div>
+                                <div class="edu-item">
+                                    <span class="edu-year">2018–2022</span>
+                                    <span class="edu-degree">B.E. — RTMNU, Nagpur</span>
+                                    <span class="edu-badge">Electrical Engineering</span>
+                                </div>
+                            </div>
+                            <div class="info-card colorful-card-2" id="about-interests">
+                                <div class="card-icon">🔬</div>
+                                <h3>Areas of Interest</h3>
+                                <div class="interest-tags">
+                                    <span class="interest-tag tag-cyan">Digital IC Design</span>
+                                    <span class="interest-tag tag-magenta">STA</span>
+                                    <span class="interest-tag tag-purple">SoC Architecture</span>
+                                    <span class="interest-tag tag-gold">DFT</span>
+                                    <span class="interest-tag tag-emerald">Physical Design</span>
+                                    <span class="interest-tag tag-pink">RTL Verification</span>
+                                    <span class="interest-tag tag-cyan">RTL Design</span>
+                                    <span class="interest-tag tag-purple">RTL to GDSII</span>
+                                    <span class="interest-tag tag-magenta">CDC</span>
+                                    <span class="interest-tag tag-gold">Computer Architecture</span>
+                                    <span class="interest-tag tag-emerald">ASIC Design Flow</span>
+                                    <span class="interest-tag tag-pink">Memory IC Design</span>
+                                    <span class="interest-tag tag-cyan">SoC Design</span>
+                                    <span class="interest-tag tag-purple">AI for Chip Design</span>
+                                    <span class="interest-tag tag-magenta">Neural Networks on FPGA</span>
+                                    <span class="interest-tag tag-gold">Neuromorphic Hardware</span>
+                                    <span class="interest-tag tag-emerald">Embedded Systems</span>
+                                    <span class="interest-tag tag-pink">Quantum Computing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section id="skills" class="section book-page" data-title="TECHNICAL ARSENAL">
+                <div class="page-corner-fold"></div>
+                <div class="page-content-wrapper">
+                    <div class="section-header text-center">
+                        <span class="section-tag">// PAGE</span>
+                        <h2 class="section-title title-gradient-2">TECHNICAL ARSENAL</h2>
+                        <div class="section-line line-gradient-2"></div>
+                    </div>
+                    <div class="skills-pillars">
+                        <!-- Pillar 1: VLSI / ASIC -->
+                        <div class="skill-pillar pillar-cyan" id="skill-vlsi">
+                            <div class="pillar-header vlsi-color">
+                                <div class="pillar-icon">⚡</div>
+                                <h3>DIGITAL VLSI / ASIC</h3>
+                                <p class="pillar-sub">RTL → Verification → Synthesis → STA → PD → GDSII</p>
+                            </div>
+                            <div class="pillar-body">
+                                <div class="skill-category">
+                                    <h4>HDL & Programming</h4>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar-item"><span class="skill-name">Verilog HDL</span><div class="bar-track"><div class="bar-fill bar-cyan" style="width: 92%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">SystemVerilog</span><div class="bar-track"><div class="bar-fill bar-cyan" style="width: 65%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">TCL</span><div class="bar-track"><div class="bar-fill bar-cyan" style="width: 60%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">C / C++</span><div class="bar-track"><div class="bar-fill bar-cyan" style="width: 60%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">Bash / Shell</span><div class="bar-track"><div class="bar-fill bar-cyan" style="width: 70%"></div></div></div>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>EDA Tools</h4>
+                                    <div class="tool-grid">
+                                        <span class="tool-chip chip-cyan">Xilinx Vivado</span>
+                                        <span class="tool-chip chip-cyan">Cadence Virtuoso</span>
+                                        <span class="tool-chip chip-cyan">ModelSim</span>
+                                        <span class="tool-chip chip-cyan">Synopsys VCS</span>
+                                        <span class="tool-chip chip-cyan">Verdi</span>
+                                        <span class="tool-chip chip-cyan">PrimeTime</span>
+                                        <span class="tool-chip chip-cyan">Yosys</span>
+                                        <span class="tool-chip chip-cyan">OpenSTA</span>
+                                        <span class="tool-chip chip-cyan">OpenLane 2</span>
+                                        <span class="tool-chip chip-cyan">OpenROAD</span>
+                                        <span class="tool-chip chip-cyan">KLayout</span>
+                                        <span class="tool-chip chip-cyan">Magic</span>
+                                        <span class="tool-chip chip-cyan">Xschem</span>
+                                        <span class="tool-chip chip-cyan">ngspice</span>
+                                        <span class="tool-chip chip-cyan">LTspice</span>
+                                        <span class="tool-chip chip-cyan">Quartus Prime</span>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>Concepts</h4>
+                                    <div class="tool-grid concept-grid">
+                                        <span class="concept-chip chip-glow-cyan">RTL Design</span>
+                                        <span class="concept-chip chip-glow-cyan">STA</span>
+                                        <span class="concept-chip chip-glow-cyan">CDC</span>
+                                        <span class="concept-chip chip-glow-cyan">Pipelining</span>
+                                        <span class="concept-chip chip-glow-cyan">FSMs</span>
+                                        <span class="concept-chip chip-glow-cyan">FIFO</span>
+                                        <span class="concept-chip chip-glow-cyan">DFT / ATPG</span>
+                                        <span class="concept-chip chip-glow-cyan">Floorplanning</span>
+                                        <span class="concept-chip chip-glow-cyan">Placement</span>
+                                        <span class="concept-chip chip-glow-cyan">CTS</span>
+                                        <span class="concept-chip chip-glow-cyan">Routing</span>
+                                        <span class="concept-chip chip-glow-cyan">SKY130 PDK</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 2: Computer Architecture -->
+                        <div class="skill-pillar pillar-gold" id="skill-arch">
+                            <div class="pillar-header arch-color">
+                                <div class="pillar-icon">🔧</div>
+                                <h3>COMPUTER ARCHITECTURE</h3>
+                                <p class="pillar-sub">Processor → Pipeline → Cache → FIFO → AMBA → SoC</p>
+                            </div>
+                            <div class="pillar-body">
+                                <div class="skill-category">
+                                    <h4>Processor Design</h4>
+                                    <div class="tool-grid">
+                                        <span class="tool-chip chip-gold">MIPS32 Pipeline</span>
+                                        <span class="tool-chip chip-gold">16-bit RISC</span>
+                                        <span class="tool-chip chip-gold">PicoRV32 RISC-V</span>
+                                        <span class="tool-chip chip-gold">5-Stage Pipeline</span>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>Memory & Interconnects</h4>
+                                    <div class="tool-grid">
+                                        <span class="tool-chip chip-gold">L1 Cache</span>
+                                        <span class="tool-chip chip-gold">SRAM</span>
+                                        <span class="tool-chip chip-gold">Sync FIFO</span>
+                                        <span class="tool-chip chip-gold">Async FIFO</span>
+                                        <span class="tool-chip chip-gold">AHB-APB Bridge</span>
+                                        <span class="tool-chip chip-gold">AMBA Protocol</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 3: AI / ML -->
+                        <div class="skill-pillar pillar-magenta" id="skill-ai">
+                            <div class="pillar-header ai-color">
+                                <div class="pillar-icon">🧠</div>
+                                <h3>AI / ML / COMPUTER VISION</h3>
+                                <p class="pillar-sub">Python → ML → Deep Learning → CV → Federated Learning</p>
+                            </div>
+                            <div class="pillar-body">
+                                <div class="skill-category">
+                                    <h4>Languages & Libraries</h4>
+                                    <div class="skill-bars">
+                                        <div class="skill-bar-item"><span class="skill-name">Python</span><div class="bar-track"><div class="bar-fill bar-magenta" style="width: 85%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">PyTorch</span><div class="bar-track"><div class="bar-fill bar-magenta" style="width: 80%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">NumPy / Pandas</span><div class="bar-track"><div class="bar-fill bar-magenta" style="width: 75%"></div></div></div>
+                                        <div class="skill-bar-item"><span class="skill-name">Scikit-learn</span><div class="bar-track"><div class="bar-fill bar-magenta" style="width: 70%"></div></div></div>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>Domains</h4>
+                                    <div class="tool-grid">
+                                        <span class="tool-chip chip-magenta">Computer Vision</span>
+                                        <span class="tool-chip chip-magenta">Semantic Segmentation</span>
+                                        <span class="tool-chip chip-magenta">Federated Learning</span>
+                                        <span class="tool-chip chip-magenta">NLP</span>
+                                        <span class="tool-chip chip-magenta">Transformers</span>
+                                        <span class="tool-chip chip-magenta">Deepfake Detection</span>
+                                    </div>
+                                </div>
+                                <div class="skill-category">
+                                    <h4>Dev Environment</h4>
+                                    <div class="tool-grid">
+                                        <span class="tool-chip chip-magenta">Linux / Ubuntu</span>
+                                        <span class="tool-chip chip-magenta">Docker</span>
+                                        <span class="tool-chip chip-magenta">Git / GitHub</span>
+                                        <span class="tool-chip chip-magenta">VS Code</span>
+                                        <span class="tool-chip chip-magenta">Jupyter</span>
+                                        <span class="tool-chip chip-magenta">LaTeX</span>
+                                        <span class="tool-chip chip-magenta">MATLAB</span>
+                                        <span class="tool-chip chip-magenta">WSL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS SECTION -->
+            <section id="projects" class="section book-page" data-title="PROJECT ARCHIVE">
+                <div class="page-corner-fold"></div>
+                <div class="page-content-wrapper">
+                    <div class="section-header text-center">
+                        <span class="section-tag">// PAGE</span>
+                        <h2 class="section-title title-gradient-3">PROJECT ARCHIVE & ANIMATED DIAGRAMS</h2>
+                        <div class="section-line line-gradient-3"></div>
+                        <p class="section-subtitle">Interactive hardware schematics, pipeline visualizers, and architecture diagrams for every project.</p>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="project-filters">
+                        <button class="filter-btn active" data-filter="all">ALL SYSTEMS</button>
+                        <button class="filter-btn" data-filter="vlsi">VLSI / RTL</button>
+                        <button class="filter-btn" data-filter="asic">ASIC / PD</button>
+                        <button class="filter-btn" data-filter="arch">ARCHITECTURE</button>
+                        <button class="filter-btn" data-filter="ai">AI / ML</button>
+                    </div>
+
+                    <div class="projects-grid" id="projects-grid">
+
+                        <!-- 1. THESIS PROJECT -->
+                        <div class="project-card featured" data-category="ai" id="proj-thesis">
+                            <div class="diagram-preview-box" data-diagram="assets/images/federated_learning.jpg" data-title="Federated Continual Learning Architecture" data-desc="Central server aggregation connected to distributed hospital nodes (MRI/CT scans) with EWC knowledge distillation.">
+                                <img src="assets/images/federated_learning.jpg" alt="Federated Learning Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT ARCHITECTURE DIAGRAM
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-magenta">M.TECH THESIS</div>
+                                <h3 class="project-title">Federated Continual Learning for Salient Object Segmentation</h3>
+                                <p class="project-desc">Developing a privacy-preserving federated learning framework for dense binary-mask segmentation across 8 commercial domains, extending toward continual federated learning to handle sequential, non-stationary data streams while ensuring knowledge retention and mitigating catastrophic forgetting.</p>
+
+                                <div class="live-anim-widget widget-fl">
+                                    <div class="widget-title">LIVE CLIENT-SERVER AGGREGATION SIMULATOR</div>
+                                    <div class="fl-nodes">
+                                        <div class="fl-node client">Client 1<br><small>Hospital A</small></div>
+                                        <div class="fl-center-node pulse-purple">Server<br><small>FedAvg</small></div>
+                                        <div class="fl-node client">Client 2<br><small>Hospital B</small></div>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-magenta">FedAvg</span><span class="tag-magenta">FedCyclic</span><span class="tag-magenta">FedStar</span><span class="tag-magenta">PyTorch</span><span class="tag-magenta">VST</span>
+                                </div>
+                                <div class="project-meta">
+                                    <span class="meta-date">Jul 2025 — Present</span>
+                                    <span class="meta-guide">Guide: Prof. K. R. Jerripothula</span>
+                                </div>
+                                <a href="https://github.com/Durgesh1029/Federated-Learning-Commercial-Images" class="project-link link-magenta" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 2. Project: MIPS Processor -->
+                        <div class="project-card" data-category="vlsi arch" id="proj-mips">
+                            <div class="diagram-preview-box" data-diagram="assets/images/mips.png" data-title="Pipelined 32-bit MIPS Processor Architecture" data-desc="Complete 5-stage pipeline hardware layout: IF (Instruction Fetch), ID (Decode), EX (Execute ALU), MEM (Data Memory), WB (Write Back).">
+                                <img src="assets/images/mips.png" alt="MIPS Processor Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT MIPS SCHEMATIC
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-cyan">MIPS32 PIPELINE</div>
+                                <h3 class="project-title">Pipelined 32-bit MIPS Processor — Verilog HDL</h3>
+                                <p class="project-desc">Designed a five-stage pipelined MIPS32 processor (IF, ID, EX, MEM, WB) with latches, validated using testbenches and timing diagrams.</p>
+
+                                <div class="live-anim-widget widget-pipeline">
+                                    <div class="widget-title">5-STAGE PIPELINE PACKET FLOW</div>
+                                    <div class="pipeline-stages">
+                                        <div class="stage-box p-if"><span class="p-packet"></span>IF</div>
+                                        <div class="stage-arrow">➔</div>
+                                        <div class="stage-box p-id"><span class="p-packet"></span>ID</div>
+                                        <div class="stage-arrow">➔</div>
+                                        <div class="stage-box p-ex"><span class="p-packet"></span>EX</div>
+                                        <div class="stage-arrow">➔</div>
+                                        <div class="stage-box p-mem"><span class="p-packet"></span>MEM</div>
+                                        <div class="stage-arrow">➔</div>
+                                        <div class="stage-box p-wb"><span class="p-packet"></span>WB</div>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-cyan">Verilog</span><span class="tag-cyan">Pipeline</span><span class="tag-cyan">MIPS32</span><span class="tag-cyan">RTL</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">May 2026</span></div>
+                                <a href="https://github.com/Durgesh1029/Implementation-of-pipelined-32-bit-RISC-MIPS-processor-using-Verilog-HDL" class="project-link link-cyan" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 3. Project: PicoRV32 RTL-to-GDSII -->
+                        <div class="project-card" data-category="asic arch" id="proj-picorv32">
+                            <div class="diagram-preview-box" data-diagram="assets/images/picorv32_gdsii.jpg" data-title="PicoRV32 RTL-to-GDSII ASIC Flow (Sky130 OpenLane)" data-desc="Complete ASIC physical design steps from Verilog netlist to standard cell placement, CTS, TritonRoute, and final GDSII layout.">
+                                <img src="assets/images/picorv32_gdsii.jpg" alt="PicoRV32 GDSII Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT ASIC FLOW
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-gold">RTL-TO-GDSII</div>
+                                <h3 class="project-title">RTL-to-GDSII — PicoRV32 RISC-V Core on Sky130 PDK</h3>
+                                <p class="project-desc">Executed the complete RTL-to-GDSII ASIC flow for a PicoRV32 RISC-V core using Cadence EDA tools on Sky130 PDK. Performed synthesis, floorplanning, placement, CTS, and routing to generate tapeout-ready GDSII layouts with PPA evaluation.</p>
+
+                                <div class="live-anim-widget widget-asic">
+                                    <div class="widget-title">ASIC TAPE-OUT FLOW STEP TRACKER</div>
+                                    <div class="asic-steps">
+                                        <span class="step-badge done">RTL</span> ➔
+                                        <span class="step-badge done">SYNTH</span> ➔
+                                        <span class="step-badge active-step">FLOORPLAN</span> ➔
+                                        <span class="step-badge done">CTS</span> ➔
+                                        <span class="step-badge active-gdsii">GDSII</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-gold">RISC-V</span><span class="tag-gold">Sky130</span><span class="tag-gold">Cadence</span><span class="tag-gold">GDSII</span><span class="tag-gold">CTS</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Jul 2026</span></div>
+                                <a href="https://github.com/Durgesh1029/RTL-to-GDSII-Implementation-of-a-RISC-V-Core-PicoRV32-on-Sky130-PDK" class="project-link link-gold" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 4. Project: CMOS Inverter -->
+                        <div class="project-card" data-category="vlsi" id="proj-cmos">
+                            <div class="diagram-preview-box" data-diagram="assets/images/cmos_inverter.jpg" data-title="CMOS Inverter Schematic & VTC Characteristics" data-desc="Transistor schematic (PMOS M1 + NMOS M2) and Voltage Transfer Characteristic (VTC) curve showing threshold VM and noise margins.">
+                                <img src="assets/images/cmos_inverter.jpg" alt="CMOS Inverter Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT VTC SCHEMATIC
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-emerald">GPDK 180nm</div>
+                                <h3 class="project-title">CMOS Inverter Design — GPDK 180nm</h3>
+                                <p class="project-desc">Designed and simulated a CMOS inverter in Cadence Virtuoso (GPDK 180nm) optimizing rise/fall times with detailed DC/AC analysis.</p>
+
+                                <div class="live-anim-widget widget-vtc">
+                                    <div class="widget-title">VTC INVERTER SWITCH SIMULATOR</div>
+                                    <div class="vtc-display">
+                                        <span class="vtc-val vin">Vin = <strong id="vin-val">0.0V (LOW)</strong></span>
+                                        <span class="vtc-arrow">➔</span>
+                                        <span class="vtc-val vout">Vout = <strong id="vout-val">1.2V (HIGH)</strong></span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-emerald">Cadence Virtuoso</span><span class="tag-emerald">GPDK 180nm</span><span class="tag-emerald">SPICE</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Jul 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/CMOS-Inverter-Design-and-Analysis-using-GPDK-180nm-Technology-Node" class="project-link link-emerald" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 5. Project: Sync FIFO -->
+                        <div class="project-card" data-category="vlsi" id="proj-sync-fifo">
+                            <div class="diagram-preview-box" data-diagram="assets/images/sync_fifo.png" data-title="Synchronous FIFO Architecture & Pointer Logic" data-desc="Single clock-domain FIFO buffer block diagram showing Write Pointer, Read Pointer, memory array, and Full/Empty flags.">
+                                <img src="assets/images/sync_fifo.png" alt="Synchronous FIFO Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT FIFO BLOCK DIAGRAM
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-cyan">SYNC FIFO</div>
+                                <h3 class="project-title">Synchronous FIFO — Verilog HDL</h3>
+                                <p class="project-desc">Designed a synchronous FIFO with clock-synchronized read/write pointers, ensuring smooth data flow and preventing underflow/overflow conditions.</p>
+
+                                <div class="live-anim-widget widget-fifo">
+                                    <div class="widget-title">FIFO DATA BUFFER ANIMATION</div>
+                                    <div class="fifo-cells">
+                                        <div class="fifo-cell active-cell">0x4F</div>
+                                        <div class="fifo-cell active-cell">0x89</div>
+                                        <div class="fifo-cell active-cell">0x3A</div>
+                                        <div class="fifo-cell empty-cell">EMPTY</div>
+                                    </div>
+                                    <div class="fifo-status"><span class="badge-status">WrPtr: 0x03</span> | <span class="badge-status">RdPtr: 0x00</span></div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-cyan">Verilog</span><span class="tag-cyan">FIFO</span><span class="tag-cyan">RTL</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Jun 2026</span></div>
+                                <a href="https://github.com/Durgesh1029/Implementation-of-Synchronous-FIFO-using-Verilog-HDL" class="project-link link-cyan" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 6. Project: Async FIFO -->
+                        <div class="project-card" data-category="vlsi" id="proj-async-fifo">
+                            <div class="diagram-preview-box" data-diagram="assets/images/fifo_synchronizer.webp" data-title="Asynchronous FIFO: my real design files" data-desc="The two flip-flop synchronizer, drawn by Vivado from my Verilog." data-gallery="assets/images/fifo_synchronizer.webp|The two flip-flop synchronizer, drawn by Vivado from my Verilog.;assets/images/fifo_write_pointer.webp|Write side: binary and Gray code pointers and the full flag.;assets/images/fifo_read_pointer.webp|Read side: binary and Gray code pointers and the empty flag.;assets/images/fifo_waveform.webp|Vivado simulation with separate write and read clocks.">
+                                <img src="assets/images/fifo_synchronizer.webp" width="1751" height="600" alt="The two flip-flop synchronizer, drawn by Vivado from my Verilog." class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT MY REAL DESIGN
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-purple">CDC & GRAY CODE</div>
+                                <h3 class="project-title">Dual Clock Asynchronous FIFO</h3>
+                                <p class="project-desc">Designed an Asynchronous FIFO using Gray Code pointer synchronization to prevent multi-bit CDC transitions. Developed a two flip-flop synchronizer to mitigate metastability issues.</p>
+
+                                <div class="live-anim-widget widget-cdc">
+                                    <div class="widget-title">CLOCK DOMAIN CROSSING SYNCHRONIZER</div>
+                                    <div class="cdc-domains">
+                                        <div class="domain-box wr-domain">wr_clk (100MHz)</div>
+                                        <div class="sync-ff-pair">2FF Sync</div>
+                                        <div class="domain-box rd-domain">rd_clk (50MHz)</div>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-purple">Verilog</span><span class="tag-purple">CDC</span><span class="tag-purple">Gray Code</span><span class="tag-purple">Metastability</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Aug 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/-Design-and-implementation-of-Dual-Clock-Asynchronous-FIFO" class="project-link link-purple" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 7. Project: AHB-APB Bridge -->
+                        <div class="project-card" data-category="vlsi arch" id="proj-ahb-apb">
+                            <div class="diagram-preview-box" data-diagram="assets/images/ahb_apb_bridge.jpg" data-title="AMBA AHB-to-APB Bus Bridge Architecture" data-desc="High-performance AHB Bus Master interfacing with control FSM, address decoder, write buffer, and APB Slaves (UART, GPIO, Timer).">
+                                <img src="assets/images/ahb_apb_bridge.jpg" alt="AHB-APB Bridge Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT AMBA BUS DIAGRAM
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-pink">AMBA BUS</div>
+                                <h3 class="project-title">AHB-APB Bridge Protocol — Verilog</h3>
+                                <p class="project-desc">Developed a bridge between high-speed devices and slower peripherals using AHB Slave Interface to regulate hwrite signal pipelining and an APB Controller employing a robust FSM.</p>
+
+                                <div class="live-anim-widget widget-amba">
+                                    <div class="widget-title">AMBA BUS HANDSHAKE SIGNALS</div>
+                                    <div class="wave-signals">
+                                        <span class="sig-badge">HADDR [31:0]</span> ➔
+                                        <span class="sig-badge active-sig">PSEL</span> ➔
+                                        <span class="sig-badge active-sig">PENABLE</span> ➔
+                                        <span class="sig-badge">PREADY</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-pink">AMBA</span><span class="tag-pink">AHB</span><span class="tag-pink">APB</span><span class="tag-pink">FSM</span><span class="tag-pink">ModelSim</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Aug 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/Designing-the-AHB-APB-bridge-protocol-with-Verilog-for-R-W-transactions" class="project-link link-pink" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 8. Project: BCD Multiplier -->
+                        <div class="project-card" data-category="vlsi" id="proj-bcd">
+                            <div class="diagram-preview-box" data-diagram="assets/images/bcd_multiplier.jpg" data-title="8-bit BCD Multiplier (Double Dabble Algorithm)" data-desc="Shift-and-Add 3 Double Dabble logic blocks converting binary outputs into BCD digits for 7-segment display decoding.">
+                                <img src="assets/images/bcd_multiplier.jpg" alt="BCD Multiplier Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT BCD SCHEMATIC
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-gold">DOUBLE DABBLE</div>
+                                <h3 class="project-title">8-bit BCD Multiplier — Double Dabble</h3>
+                                <p class="project-desc">Implemented an 8-bit Shift-and-Add multiplier with Double Dabble conversion to display results in both binary and BCD formats.</p>
+
+                                <div class="live-anim-widget widget-bcd">
+                                    <div class="widget-title">SHIFT-ADD 3 (DOUBLE DABBLE) REGISTERS</div>
+                                    <div class="bcd-reg">
+                                        <span class="reg-label">Binary:</span> <code id="bin-bits">1111 1111 (255)</code>
+                                        <span class="reg-label">BCD Output:</span> <code class="gold-code" id="bcd-out">0010 0101 0101</code>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-gold">Verilog</span><span class="tag-gold">BCD</span><span class="tag-gold">ModelSim</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Aug 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/-Design-and-Verification-of-8-bit-BCD-Multiplier-using-Double-Dabble-Method-using-Verilog-HDL" class="project-link link-gold" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 9. Project: CLA Adder -->
+                        <div class="project-card" data-category="vlsi" id="proj-cla">
+                            <div class="diagram-preview-box" data-diagram="assets/images/cla_design.webp" data-title="4-Bit Carry Look-Ahead Adder: my real design files" data-desc="My handwritten design: P and G signals, the look-ahead carry generator and the sum gates." data-gallery="assets/images/cla_design.webp|My handwritten design: P and G signals, the look-ahead carry generator and the sum gates.;assets/images/cla_schematic.webp|RTL schematic of my Verilog, drawn by Vivado.;assets/images/cla_waveform.webp|Vivado simulation. Example: 12 + 10 + 1 = 23, shown as Sum 7 with Cout 1.">
+                                <img src="assets/images/cla_design.webp" width="1280" height="960" alt="My handwritten design: P and G signals, the look-ahead carry generator and the sum gates." class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT MY REAL DESIGN
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-cyan">PARALLEL CARRY</div>
+                                <h3 class="project-title">Carry Look-Ahead Adder — Verilog HDL</h3>
+                                <p class="project-desc">Implemented and verified a 4-bit CLA in Verilog using Generate and Propagate logic for high-speed addition, validating sum and carry outputs via comprehensive testbench.</p>
+
+                                <div class="live-anim-widget widget-cla">
+                                    <div class="widget-title">PARALLEL CARRY GENERATOR (C1-C4)</div>
+                                    <div class="cla-signals">
+                                        <span class="cla-chip">P0 = A0⊕B0</span>
+                                        <span class="cla-chip">G0 = A0·B0</span>
+                                        <span class="cla-chip active-carry">C4 = G3 + P3G2 + P3P2G1...</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-cyan">Verilog</span><span class="tag-cyan">CLA</span><span class="tag-cyan">Arithmetic</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Jun 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/Carry-Look-Ahead-Adder-module-Design-and-Verification-using-Verilog-HDL" class="project-link link-cyan" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 10. Project: L1 Cache -->
+                        <div class="project-card" data-category="arch" id="proj-cache">
+                            <div class="diagram-preview-box" data-diagram="assets/images/l1_cache.jpg" data-title="L1 Cache Controller Architecture & Hit Logic" data-desc="Direct-mapped tag RAM array comparator, Dirty/Valid bit controller, LRU replacement unit, and CPU memory bus interface.">
+                                <img src="assets/images/l1_cache.jpg" alt="L1 Cache Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT CACHE ARCHITECTURE
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-purple">MEMORY HIERARCHY</div>
+                                <h3 class="project-title">Level-1 Cache Module — Verilog</h3>
+                                <p class="project-desc">Implemented a direct-mapped L1 cache with tag store, data store, and valid bits with hit/miss detection logic. Designed an FSM for load/write operations.</p>
+
+                                <div class="live-anim-widget widget-cache">
+                                    <div class="widget-title">CACHE TAG COMPARATOR SIMULATOR</div>
+                                    <div class="cache-status">
+                                        <span class="tag-match">Tag: 0x3A5F</span> ➔
+                                        <span class="hit-badge pulse-green">CACHE HIT!</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-purple">Verilog</span><span class="tag-purple">Cache</span><span class="tag-purple">FSM</span><span class="tag-purple">Memory</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">May 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/Design-of-a-Level-1-Cache-Module" class="project-link link-purple" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 11. Project: SAT-based ATPG -->
+                        <div class="project-card" data-category="vlsi" id="proj-sat">
+                            <div class="diagram-preview-box" data-diagram="assets/images/sat_atpg.jpg" data-title="SAT-Based ATPG Fault Testing (74181 ALU)" data-desc="CNF boolean formulation of circuit netlists and stuck-at fault models, driving MiniSat/z3 solver engines to generate fault detection test vectors.">
+                                <img src="assets/images/sat_atpg.jpg" alt="SAT ATPG Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT ATPG SCHEMATIC
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-emerald">DFT & ATPG</div>
+                                <h3 class="project-title">SAT-based Fault Testing — 74181 ALU</h3>
+                                <p class="project-desc">Formulated CNFs for good and faulty circuits; modeled stuck-at faults using SAT solvers. Applied SAT-based ATPG to 74181 ALU, generating test vectors for single and multiple stuck-at faults.</p>
+
+                                <div class="live-anim-widget widget-sat">
+                                    <div class="widget-title">SAT SOLVER TEST VECTOR GENERATOR</div>
+                                    <div class="sat-box">
+                                        <span class="fault-name">Fault: G3 s-a-0</span> ➔
+                                        <span class="vector-val">Test Vector: [0010 1011 0110]</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-emerald">DFT</span><span class="tag-emerald">ATPG</span><span class="tag-emerald">SAT Solver</span><span class="tag-emerald">CNF</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">May 2025</span></div>
+                                <a href="https://github.com/Durgesh1029/SAT-based-Fault-Testing-on-Digital-Circuits-and-74181-ALU" class="project-link link-emerald" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 12. Project: 3-bit Counter -->
+                        <div class="project-card" data-category="vlsi" id="proj-counter">
+                            <div class="diagram-preview-box" data-diagram="assets/images/counter_design.webp" data-title="3-Bit Up-Down Counter: my real design files" data-desc="My handwritten design: three JK flip-flops. ud = 1 counts up and ud = 0 counts down." data-gallery="assets/images/counter_design.webp|My handwritten design: three JK flip-flops. ud = 1 counts up and ud = 0 counts down.;assets/images/counter_schematic.webp|RTL schematic of my Verilog, drawn by Vivado.;assets/images/counter_waveform.webp|Behavioral simulation of the counter in Vivado.">
+                                <img src="assets/images/counter_design.webp" width="1280" height="960" alt="My handwritten design: three JK flip-flops. ud = 1 counts up and ud = 0 counts down." class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT MY REAL DESIGN
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-cyan">JK FLIP-FLOPS</div>
+                                <h3 class="project-title">Synchronous 3-bit Up-Down Counter</h3>
+                                <p class="project-desc">Designed and implemented a 3-bit synchronous up-down counter using JK flip-flops in Verilog HDL, deriving excitation logic via state tables and Karnaugh maps.</p>
+
+                                <div class="live-anim-widget widget-counter">
+                                    <div class="widget-title">LIVE 3-BIT BINARY COUNTER TICKER</div>
+                                    <div class="counter-display">
+                                        <span class="counter-bit bit-on" id="c-bit2">1</span>
+                                        <span class="counter-bit bit-on" id="c-bit1">0</span>
+                                        <span class="counter-bit bit-on" id="c-bit0">1</span>
+                                        <span class="counter-decimal">(Val: <strong id="c-dec">5</strong>)</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-cyan">Verilog</span><span class="tag-cyan">Vivado</span><span class="tag-cyan">JK FF</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Jan 2026</span></div>
+                                <a href="https://github.com/Durgesh1029/Designed-a-Synchronous-3-bit-Up-Down-Counter" class="project-link link-cyan" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 13. Project: Deepfake Detection -->
+                        <div class="project-card" data-category="ai" id="proj-deepfake">
+                            <div class="diagram-preview-box" data-diagram="assets/images/deepfake_detection.jpg" data-title="ISVT Spatial-Temporal Vision Transformer Architecture" data-desc="Video frame inputs processed through CNN/ViT spatial backbones and multi-head temporal self-attention transformer layers for deepfake verification.">
+                                <img src="assets/images/deepfake_detection.jpg" alt="Deepfake Detection Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT TRANSFORMER MODEL
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-magenta">VISION TRANSFORMER</div>
+                                <h3 class="project-title">ISVT for Deepfake Detection</h3>
+                                <p class="project-desc">Developed an Interpretable Spatial-Temporal Video Transformer combining CNN feature extraction and transformer blocks for video deepfake detection.</p>
+
+                                <div class="live-anim-widget widget-transformer">
+                                    <div class="widget-title">SPATIO-TEMPORAL ATTENTION MAP</div>
+                                    <div class="attn-heatmap">
+                                        <span class="attn-cell high">Frame 1</span>
+                                        <span class="attn-cell mid">Frame 2</span>
+                                        <span class="attn-cell high">Frame 3</span>
+                                        <span class="attn-cell fake-alert">FAKE DETECTED (98%)</span>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-magenta">CNN</span><span class="tag-magenta">Transformer</span><span class="tag-magenta">Computer Vision</span><span class="tag-magenta">PyTorch</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Course Project</span></div>
+                                <a href="https://github.com/Durgesh1029" class="project-link link-magenta" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- 14. Project: Sentiment Analysis -->
+                        <div class="project-card" data-category="ai" id="proj-sentiment">
+                            <div class="diagram-preview-box" data-diagram="assets/images/roberta_sentiment.jpg" data-title="RoBERTa NLP Sentiment Analysis Pipeline" data-desc="BPE subword tokenization, multi-layer RoBERTa transformer encoder, fine-tuning classification head outputting sentiment probabilities.">
+                                <img src="assets/images/roberta_sentiment.jpg" alt="RoBERTa Sentiment Analysis Diagram" class="diagram-img">
+                                <div class="diagram-scanline"></div>
+                                <button class="inspect-btn">
+                                    <span class="inspect-icon">🔍</span> INSPECT NLP PIPELINE
+                                </button>
+                            </div>
+
+                            <div class="project-content-inner">
+                                <div class="project-badge badge-purple">NLP & ROBERTA</div>
+                                <h3 class="project-title">Twitter Sentiment Analysis — Russia-Ukraine Conflict</h3>
+                                <p class="project-desc">Executed a sentiment analysis pipeline utilizing RoBERTa and machine learning classification on large-scale multilingual tweet datasets.</p>
+
+                                <div class="live-anim-widget widget-nlp">
+                                    <div class="widget-title">ROBERTA CLASSIFICATION PROBABILITIES</div>
+                                    <div class="nlp-bars">
+                                        <div class="nlp-item"><span class="nlp-label">Positive:</span><div class="nlp-track"><div class="nlp-fill pos" style="width: 72%">72%</div></div></div>
+                                        <div class="nlp-item"><span class="nlp-label">Neutral:</span><div class="nlp-track"><div class="nlp-fill neu" style="width: 18%">18%</div></div></div>
+                                        <div class="nlp-item"><span class="nlp-label">Negative:</span><div class="nlp-track"><div class="nlp-fill neg" style="width: 10%">10%</div></div></div>
+                                    </div>
+                                </div>
+
+                                <div class="project-tags">
+                                    <span class="tag-purple">NLP</span><span class="tag-purple">RoBERTa</span><span class="tag-purple">Scikit-learn</span><span class="tag-purple">Python</span>
+                                </div>
+                                <div class="project-meta"><span class="meta-date">Course Project</span></div>
+                                <a href="https://github.com/Durgesh1029" class="project-link link-purple" target="_blank" rel="noopener">
+                                    <span>VIEW ON GITHUB ➔</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE SECTION -->
+            <section id="experience" class="section book-page" data-title="MISSION LOG">
+                <div class="page-corner-fold"></div>
+                <div class="page-content-wrapper">
+                    <div class="section-header text-center">
+                        <span class="section-tag">// PAGE</span>
+                        <h2 class="section-title title-gradient-1">MISSION LOG</h2>
+                        <div class="section-line line-gradient-1"></div>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item glowing-border-purple" id="exp-vims">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-purple">May 2025 — Present</span>
+                                <h3>Graduate Research Student</h3>
+                                <p>VIMS Lab, IIT Kanpur. Semantic segmentation with federated learning for commercial image datasets</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item glowing-border-cyan" id="exp-sm">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-cyan">Aug 2025 — Present</span>
+                                <h3>Social Media Manager</h3>
+                                <p>Electrical Engineering Association, EE Department, IIT Kanpur</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item glowing-border-purple" id="exp-ta">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-purple">Jul 2025 — Dec 2025</span>
+                                <h3>Overall Management Teaching Assistant</h3>
+                                <p>Introduction To Electronics Lab (ESC201), IIT Kanpur</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item glowing-border-pink" id="exp-ta-cv">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-pink">M.Tech Period</span>
+                                <h3>Teaching Assistant — CV & Deep Learning</h3>
+                                <p>Computer Vision and Deep Learning (EE655), IIT Kanpur</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item glowing-border-cyan" id="exp-ta-eso">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-cyan">Jan 2025 — Jun 2025</span>
+                                <h3>Teaching Assistant</h3>
+                                <p>Introduction to Electrical Engineering Lab (ESO203), IIT Kanpur</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item glowing-border-purple" id="exp-ta-ee320">
+                            <div class="timeline-content">
+                                <span class="timeline-date date-purple">Jul 2024 — Dec 2024</span>
+                                <h3>Teaching Assistant</h3>
+                                <p>Principles of Communications (EE320), IIT Kanpur</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificates. The link #certifications opens this page and scrolls here. -->
+                    <div class="section-header text-center certs-header" id="certifications">
+                        <h2 class="section-title title-gradient-2">CERTIFICATION MATRIX</h2>
+                        <div class="section-line line-gradient-2"></div>
+                    </div>
+                    <div class="certs-grid">
+                        <div class="cert-card cert-gold" id="cert-workshop">
+                            <div class="cert-icon">🏛️</div>
+                            <h4>VLSI Testing & DFT Workshop</h4>
+                            <p>Prof. Adit D. Singh (Auburn University) at IIT Kanpur</p>
+                            <span class="cert-badge badge-gold">Offline Workshop — Jul 2026</span>
+                        </div>
+                        <div class="cert-card cert-cyan" id="cert-nptel1">
+                            <div class="cert-icon">📜</div>
+                            <h4>CMOS Digital VLSI Design</h4>
+                            <p>NPTEL — Elite Certificate</p>
+                            <span class="cert-badge badge-cyan">NPTEL Elite</span>
+                        </div>
+                        <div class="cert-card cert-cyan" id="cert-nptel2">
+                            <div class="cert-icon">📜</div>
+                            <h4>Digital Design with Verilog</h4>
+                            <p>NPTEL — Elite Certificate</p>
+                            <span class="cert-badge badge-cyan">NPTEL Elite</span>
+                        </div>
+                        <div class="cert-card cert-purple" id="cert-pd">
+                            <div class="cert-icon">🎯</div>
+                            <h4>VSD — Physical Design Flow</h4>
+                            <p>Udemy Course</p>
+                            <span class="cert-badge badge-purple">Udemy</span>
+                        </div>
+                        <div class="cert-card cert-purple" id="cert-sta">
+                            <div class="cert-icon">⏱️</div>
+                            <h4>VSD — Static Timing Analysis I & II</h4>
+                            <p>Udemy Course</p>
+                            <span class="cert-badge badge-purple">Udemy</span>
+                        </div>
+                        <div class="cert-card cert-pink" id="cert-upf">
+                            <div class="cert-icon">⚡</div>
+                            <h4>UPF Power Aware Design & Verification</h4>
+                            <p>Udemy Course</p>
+                            <span class="cert-badge badge-pink">Udemy</span>
+                        </div>
+                        <div class="cert-card cert-purple" id="cert-sv">
+                            <div class="cert-icon">🔧</div>
+                            <h4>SystemVerilog HDL + Introduction to UVM</h4>
+                            <p>Udemy Course</p>
+                            <span class="cert-badge badge-purple">Udemy</span>
+                        </div>
+                        <div class="cert-card cert-gold" id="cert-asic">
+                            <div class="cert-icon">💎</div>
+                            <h4>Complete ASIC Design Flow: Idea to Silicon</h4>
+                            <p>Udemy Course</p>
+                            <span class="cert-badge badge-gold">Udemy</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="section book-page" data-title="CONTACT LOG">
+                <div class="page-corner-fold"></div>
+                <div class="page-content-wrapper">
+                    <div class="section-header text-center">
+                        <span class="section-tag">// PAGE</span>
+                        <h2 class="section-title title-gradient-1">GET IN TOUCH</h2>
+                        <div class="section-line line-gradient-1"></div>
+                    </div>
+                    <p class="contact-open">Open to collaborative research on AI for chip design, neural networks on FPGAs, and federated learning for computer vision.</p>
+                    <div class="contact-grid">
+                        <a href="mailto:durgesh24@iitk.ac.in" class="contact-card card-cyan" id="contact-email1">
+                            <div class="contact-icon">✉️</div>
+                            <h4>IIT Kanpur Email</h4>
+                            <p>durgesh24@iitk.ac.in</p>
+                        </a>
+                        <a href="mailto:durgeshdon121@gmail.com" class="contact-card card-purple" id="contact-email2">
+                            <div class="contact-icon">📧</div>
+                            <h4>Personal Email</h4>
+                            <p>durgeshdon121@gmail.com</p>
+                        </a>
+                        <a href="https://github.com/Durgesh1029" target="_blank" rel="noopener" class="contact-card card-pink" id="contact-github">
+                            <div class="contact-icon">💻</div>
+                            <h4>GitHub</h4>
+                            <p>Durgesh1029</p>
+                        </a>
+                        <a href="https://www.linkedin.com/in/durgesh-dongre/" target="_blank" rel="noopener" class="contact-card card-gold" id="contact-linkedin">
+                            <div class="contact-icon">🔗</div>
+                            <h4>LinkedIn</h4>
+                            <p>durgesh-dongre</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ===== FLOATING BOOK PAGE NAVIGATION CONTROLS ===== -->
+    <div class="book-controls" id="book-controls">
+        <button class="page-nav-btn" id="prev-page-btn" aria-label="Previous Page">◄ PREV PAGE</button>
+        <div class="page-indicator">
+            <span class="page-label">LOGBOOK PAGE</span>
+            <span class="page-number" id="page-num-display"></span>
+            <span class="page-title-tag" id="page-title-display"></span>
+        </div>
+        <button class="page-nav-btn" id="next-page-btn" aria-label="Next Page">NEXT PAGE ►</button>
+    </div>
+
+    <!-- ===== HIGH-TECH DIAGRAM LIGHTBOX MODAL ===== -->
+    <div class="diagram-modal" id="diagram-modal" aria-hidden="true">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-window">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <span class="modal-icon">📐</span>
+                    <h3 class="modal-title" id="modal-title">Architecture Schematic</h3>
+                </div>
+                <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img src="" id="modal-img" alt="Diagram Detail">
+                </div>
+                <!-- Small pictures to switch between, filled by main.js from data-gallery="file|text;file|text" -->
+                <div class="modal-thumbs" id="modal-thumbs"></div>
+                <div class="modal-description-box">
+                    <p id="modal-desc">Schematic description details will appear here.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <span class="modal-tech-tag">VLSI / ARCHITECTURE HARDWARE MODEL</span>
+                <button class="cta-btn secondary-btn btn-glass" id="modal-close-btn">CLOSE SCHEMATIC</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">
+                <span class="footer-bracket">[</span>
+                DESIGNED & BUILT BY DURGESH DONGRE — <span id="current-year"></span>
+                <span class="footer-bracket">]</span>
+            </p>
+            <p class="visitor-count" id="visitor-count" hidden>VISITORS <b></b></p>
+            <p class="footer-sub">IIT KANPUR • ELECTRICAL ENGINEERING</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/interview-pics.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/home-cpu.js"></script>
+    <script src="js/visitors.js"></script>
+</body>
+</html>
